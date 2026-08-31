@@ -3,13 +3,18 @@
 # Same machinery as `gh lab`, under a name that reads right for homework.
 set -uo pipefail
 
-gh extension list 2>/dev/null | grep -q 'raik183h-labs/gh-lab' || {
+# Key off the command name, not the owner: `gh lab` may have been installed
+# before the extension moved orgs, and `gh extension list` records the old one.
+have_lab() { gh extension list 2>/dev/null | grep -q '^gh[[:space:]]\{1,\}lab[[:space:]]'; }
+
+if ! have_lab; then
   printf '  setting up the course tools...\n'
-  gh extension install raik183h-labs/gh-lab >/dev/null 2>&1 || {
+  out=$(gh extension install raik183h-labs/gh-lab 2>&1)
+  if ! have_lab && ! printf '%s' "$out" | grep -qi 'already installed'; then
     printf '  Could not install the course tools.\n'
     printf '  Run this, then try again:  gh extension install raik183h-labs/gh-lab\n'
     exit 1
-  }
-}
+  fi
+fi
 
 RAIK_CMD=homework exec gh lab "$@"
