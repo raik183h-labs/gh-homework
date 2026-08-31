@@ -5,7 +5,9 @@ set -uo pipefail
 
 # Key off the command name, not the owner: `gh lab` may have been installed
 # before the extension moved orgs, and `gh extension list` records the old one.
-have_lab() { gh extension list 2>/dev/null | grep -q '^gh[[:space:]]\{1,\}lab[[:space:]]'; }
+# Capture first: `cmd | grep -q` can SIGPIPE cmd, and pipefail turns that into
+# a false negative.
+have_lab() { printf '%s' "$(gh extension list 2>/dev/null)" | grep -q '^gh[[:space:]]\{1,\}lab[[:space:]]'; }
 
 if ! have_lab; then
   printf '  setting up the course tools...\n'
