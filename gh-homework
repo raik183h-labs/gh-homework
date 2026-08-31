@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# gh homework <assignment>  —  RAIK183H
+# Same machinery as `gh lab`, under a name that reads right for homework.
+set -uo pipefail
+
+gh extension list 2>/dev/null | grep -q 'raik183h-labs/gh-lab' || {
+  printf '  setting up the course tools...\n'
+  gh extension install raik183h-labs/gh-lab >/dev/null 2>&1 || {
+    printf '  Could not install the course tools.\n'
+    printf '  Run this, then try again:  gh extension install raik183h-labs/gh-lab\n'
+    exit 1
+  }
+}
+
+RAIK_CMD=homework exec gh lab "$@"
