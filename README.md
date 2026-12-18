@@ -6,14 +6,15 @@ One command to start a RAIK183H homework assignment.
 gh extension install raik183h-labs/gh-homework
 ```
 
-Then, from the folder where you keep your course work:
+Then:
 
 ```
-gh homework homework-3
+gh homework clone homework-3
 ```
 
-It sets up your repository, downloads the code, and opens it in Cursor. Safe to
-run again any time.
+It sets up your repository, downloads the code into `~/RAIK183H/Homework/`, and
+opens it in VS Code. It prints the `git clone` command it runs. Safe to run
+again any time. (`gh homework accept homework-3` still works too.)
 
 Homework is individual work, so it won't ask you for a partner.
 
